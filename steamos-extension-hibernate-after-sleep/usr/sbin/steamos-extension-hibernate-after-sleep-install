@@ -283,9 +283,12 @@ function update_sleep_config {
 	# last have highest priority for non-list options.
 	# Thus we must ensure our drop-in is sorted after the one shipped with
 	# SteamOS 3.8, hence the "z-" prefix.
+	
+	# UPDATE: Almost as if to demonstrate, Valve added a "zz-holo-jupiter-nohibernate.conf"
+	# file in 3.9, breaking the below (which only had a single "z" at that point)
 
 	local dropin_dir="/etc/systemd/sleep.conf.d"
-	local dropin_file="$dropin_dir/z-hibernate-after-sleep.conf"
+	local dropin_file="$dropin_dir/zzzzz-hibernate-after-sleep.conf"
 	mkdir -p "$dropin_dir"
 	echo "[Sleep]
 AllowSuspend=yes
